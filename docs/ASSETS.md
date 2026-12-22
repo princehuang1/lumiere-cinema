@@ -15,3 +15,9 @@
 - 沙丘：第三部：[電影資料及海報](https://en.wikipedia.org/wiki/Dune:_Part_Three)。
 
 上映分類依專題要求安排，並非即時院線排片；未填寫數字的片長及評分不以假數字取代。
+
+## 最新消息與預告
+
+消息資料與來源網址集中於 `src/news.js`，遊戲配圖使用 Nintendo、Team Cherry、Rockstar Games、Valve 與 Bandai Namco 的公開網站素材，奧德賽配圖來自 NBCUniversal 原始新聞稿。各張卡片的「了解更多」連至對應的原始頁面。這是編輯選入的八則消息，並非即時抓取的新聞服務。
+
+三部主打電影的預告連結集中於 `src/data.js` 的 `trailers`，分別來自 Sony Pictures Entertainment、Warner Bros. 與 Marvel Entertainment 的 YouTube 官方頻道。

@@ -241,6 +241,11 @@ export const movies = [
 export const featuredMovies = ["reze", "dune", "doomsday"].map((id) =>
   movies.find((movie) => movie.id === id),
 );
+export const trailers = {
+  reze: "https://www.youtube.com/watch?v=tAzAhDNdehs",
+  dune: "https://www.youtube.com/watch?v=Way9Dexny3w",
+  doomsday: "https://www.youtube.com/watch?v=irVNGjRFZGk",
+};
 export const venues = ["台北・光影旗艦館", "台中・綠園道館", "高雄・港灣館"];
 export const times = ["11:20", "14:30", "17:40", "20:50"];
 export const price = { adult: 350, student: 300 };

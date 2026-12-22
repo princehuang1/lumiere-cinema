@@ -33,8 +33,10 @@ import {
   upcomingDates,
 } from "./booking";
 import Hero from "./Hero";
+import News from "./News.jsx";
 import "./styles.css";
 import "./hero.css";
+import "./news.css";
 
 const money = (n) => `NT$ ${n.toLocaleString("zh-TW")}`;
 function App() {
@@ -369,6 +371,7 @@ function App() {
               </button>
             </div>
           </section>
+          <News />
         </div>
       </main>
       <footer>

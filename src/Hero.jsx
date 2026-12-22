@@ -1,13 +1,13 @@
 import { useEffect, useRef, useState } from "react";
 import {
-  ArrowRight,
+  CirclePlay,
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,
   Star,
   Ticket,
 } from "lucide-react";
-import { asset, featuredMovies, runtime } from "./data";
+import { asset, featuredMovies, runtime, trailers } from "./data";
 
 export default function Hero({ onBook, onDetails }) {
   const [index, setIndex] = useState(0);
@@ -149,10 +149,16 @@ function HeroSlide({ movie, motion, outgoing, onBook, onDetails }) {
             {movie.status === "soon" ? "即將上映" : "立即訂票"}
             <ArrowUpRight size={18} />
           </button>
-          <button className="button outline" onClick={() => onDetails(movie)}>
-            電影介紹
-            <ArrowRight size={17} />
-          </button>
+          <a
+            className="button outline"
+            href={trailers[movie.id]}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`${movie.title}觀看預告片（YouTube，另開分頁）`}
+          >
+            <CirclePlay size={17} />
+            觀看預告片
+          </a>
         </div>
       </div>
     </div>
