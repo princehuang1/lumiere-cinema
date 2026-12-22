@@ -18,6 +18,6 @@
 
 ## 最新消息與預告
 
-消息資料與來源網址集中於 `src/news.js`，遊戲配圖使用 Nintendo、Team Cherry、Rockstar Games、Valve 與 Bandai Namco 的公開網站素材，奧德賽配圖來自 NBCUniversal 原始新聞稿。各張卡片的「了解更多」連至對應的原始頁面。這是編輯選入的八則消息，並非即時抓取的新聞服務。
+消息資料與來源網址集中於 `src/news.js`，共 2 則女團演唱會、3 則影集及 4 則電影消息。BLACKPINK 圖片取自 YG 官方演唱會報導，TWICE 圖片取自 Live Nation，影集配圖取自 Netflix，電影配圖取自 Illumination、20th Century Studios、Supergirl 電影資料頁與 NBCUniversal。奧德賽的原有內容與圖片保留。各卡片的「了解更多」連至對應來源；這是編輯選入的九則消息，並非即時抓取的新聞服務。
 
 三部主打電影的預告連結集中於 `src/data.js` 的 `trailers`，分別來自 Sony Pictures Entertainment、Warner Bros. 與 Marvel Entertainment 的 YouTube 官方頻道。

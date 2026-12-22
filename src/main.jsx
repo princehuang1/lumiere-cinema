@@ -371,8 +371,8 @@ function App() {
               </button>
             </div>
           </section>
-          <News />
         </div>
+        <News />
       </main>
       <footer>
         <a className="brand footer-brand" href="#">
