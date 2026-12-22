@@ -13,21 +13,15 @@ test("mixed ticket prices and empty order", () => {
   assert.equal(ticketTotal(2, 1), 1000);
   assert.equal(ticketTotal(0, 0), 0);
 });
-test("checkout rejects empty seats, mismatched tickets, missing name and invalid email", () => {
+test("checkout only requires seats, matching ticket counts and a name", () => {
   const valid = {
     seats: ["C3"],
     adults: 1,
     students: 0,
     name: "測試同學",
-    email: "demo@example.com",
   };
   assert.equal(validateBooking(valid), "");
-  for (const invalid of [
-    { seats: [] },
-    { adults: 0 },
-    { name: "  " },
-    { email: "wrong-email" },
-  ]) {
+  for (const invalid of [{ seats: [] }, { adults: 0 }, { name: "  " }]) {
     assert.notEqual(validateBooking({ ...valid, ...invalid }), "");
   }
   assert.match(validateBooking(valid, ["C3"]), /已售出/);

@@ -24,7 +24,7 @@ export function ticketTotal(adults, students) {
   return adults * 350 + students * 300;
 }
 export function validateBooking(
-  { seats, adults, students, name, email },
+  { seats, adults, students, name },
   occupied = [],
 ) {
   if (!seats.length) return "請先選擇座位。";
@@ -33,8 +33,6 @@ export function validateBooking(
   if (adults + students !== seats.length)
     return "票券張數必須與所選座位數量相同。";
   if (!name.trim()) return "請填寫訂票人姓名。";
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim()))
-    return "請輸入有效的電子郵件地址。";
   return "";
 }
 export function readOrders() {

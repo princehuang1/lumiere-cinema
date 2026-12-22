@@ -27,14 +27,16 @@ npm run test:e2e
 
 ## 功能
 
-- 三組精選電影切換、電影介紹與演職員資訊。
+- 三組主打電影左右滑動輪播、10 部熱映電影、3 部即將上映電影。
 - 片名搜尋、類型篩選、熱映／即將上映切換及空結果提示。
 - 快速訂票、影城切換、依本機日期產生七天排片。
 - 日期與場次選擇、60 席互動選位，每筆最多 6 席。
-- 全票／學生票即時金額計算、姓名與 Email 驗證。
+- 全票／學生票即時金額計算、姓名驗證。
 - 本機訂單保存、我的票券、重新整理後保留已訂座位。
 - 儲存失敗處理、送出前重新檢查本機座位占用。
 - 手機版、鍵盤操作、視窗焦點限制與減少動畫偏好支援。
+
+輪播元件位於 `src/Hero.jsx`，對應動畫位於 `src/hero.css`。
 
 ## 程式結構
 
@@ -62,7 +64,7 @@ Vite 的 `base: './'` 與不依賴伺服器路由的介面可支援 GitHub Pages
 
 本網站為課堂展示，電影排片、影城與評分皆為本地示範資料，並非即時院線資訊。售出座位包含固定產生的示範座位及此瀏覽器已保存的訂單。
 
-沒有資料庫、會員登入、實際付款、寄信或有效入場券。訂單使用 `localStorage`（key：`lumiere-orders-v1`）保存在目前瀏覽器與網站來源之下；清除網站資料會移除訂單，本機與 GitHub Pages 也不會共用訂單。跨裝置與不同瀏覽器不會同步，並不提供真正的併發鎖位保證。請使用測試姓名與 Email。
+沒有資料庫、會員登入、實際付款、寄信或有效入場券。訂單使用 `localStorage`（key：`lumiere-orders-v1`）保存在目前瀏覽器與網站來源之下；清除網站資料會移除訂單，本機與 GitHub Pages 也不會共用訂單。跨裝置與不同瀏覽器不會同步，並不提供真正的併發鎖位保證。請使用測試姓名。
 
 ## 視覺參考與素材來源
 
@@ -71,6 +73,7 @@ UI 參考 Dribbble 的深色電影探索與購票介面；版面、品牌與程�
 - [Movie Ticket Booking App UI (Dark Mode) — Mohan](https://dribbble.com/shots/26732796-Movie-Ticket-Booking-App-UI-Dark-Mode)
 - [Movie Discovery & Ticket App UI — Terabit Projects](https://dribbble.com/shots/26996572-Movie-Discovery-Ticket-App-UI-Premium-Cinema)
 - 電影海報與沙丘主視覺：[TMDB](https://www.themoviedb.org/)。電影素材權利歸各自權利人所有，非本專題原創；本網站未獲 TMDB 認可或認證。
+- 新增海報來源：[官方與公開素材清單](docs/ASSETS.md)。
 - 影廳照片：[Unsplash](https://unsplash.com/photos/evlkOfkQ5rE)
 - 字型：Google Fonts 的 Outfit 與 Noto Sans TC；無網路時使用系統字型。
 - 圖示：Lucide。

@@ -8,7 +8,6 @@ import {
   X,
   Search,
   Ticket,
-  MapPin,
   Clock3,
   Star,
   Check,
@@ -21,7 +20,7 @@ import {
   Armchair,
   Info,
 } from "lucide-react";
-import { movies, venues, times, asset } from "./data";
+import { movies, venues, times, asset, runtime } from "./data";
 import {
   STORAGE_KEY,
   seatRows,
@@ -33,14 +32,15 @@ import {
   readOrders,
   upcomingDates,
 } from "./booking";
+import Hero from "./Hero";
 import "./styles.css";
+import "./hero.css";
 
 const money = (n) => `NT$ ${n.toLocaleString("zh-TW")}`;
 function App() {
   const [tab, setTab] = useState("now");
   const [genre, setGenre] = useState("全部類型");
   const [query, setQuery] = useState("");
-  const [hero, setHero] = useState(0);
   const [modal, setModal] = useState(null);
   const [activeMovie, setActiveMovie] = useState(movies[0]);
   const [quickMovie, setQuickMovie] = useState(movies[0].id);
@@ -52,7 +52,6 @@ function App() {
   const [mobileMenu, setMobileMenu] = useState(false);
   const [confirmed, setConfirmed] = useState(null);
   const dates = upcomingDates();
-  const feature = movies[hero];
   useEffect(() => {
     try {
       setOrders(readOrders());
@@ -115,16 +114,6 @@ function App() {
             探索電影
           </button>
           <button onClick={() => jump("soon")}>即將上映</button>
-          <button
-            onClick={() => {
-              document
-                .getElementById("experience")
-                .scrollIntoView({ behavior: "smooth" });
-              setMobileMenu(false);
-            }}
-          >
-            影城體驗
-          </button>
         </nav>
         <div className="header-actions">
           <button className="orders-button" onClick={() => setModal("orders")}>
@@ -133,21 +122,6 @@ function App() {
             {orders.length > 0 && (
               <span className="count">{orders.length}</span>
             )}
-          </button>
-          <span className="header-divider" />
-          <button
-            className="location-button"
-            onClick={() => {
-              document
-                .getElementById("quick-book")
-                .scrollIntoView({ behavior: "smooth", block: "center" });
-              document
-                .getElementById("quick-venue")
-                .focus({ preventScroll: true });
-            }}
-          >
-            <MapPin size={15} />
-            <span>{venue.split("・")[0]}</span>
           </button>
           <button
             className="mobile-toggle icon-button"
@@ -160,100 +134,7 @@ function App() {
         </div>
       </header>
       <main>
-        <section className={`hero hero-${hero}`} aria-label="本週精選電影">
-          <div
-            className="hero-art"
-            style={
-              hero > 0
-                ? { backgroundImage: `url(${asset(feature.poster)})` }
-                : {}
-            }
-          />
-          <div className="hero-shade" />
-          <div className="hero-inner">
-            <div className="eyebrow">
-              <span /> THE SPOTLIGHT <i /> 本週精選
-            </div>
-            <div className="hero-tags">
-              <span>
-                {feature.format === "IMAX" ? "IMAX 特別放映" : "LUMIÈRE 精選"}
-              </span>
-              <span>經典重映</span>
-            </div>
-            <h1 className={hero === 0 ? "dune-title" : "feature-title"}>
-              {hero === 0 ? (
-                <>
-                  DUNE<span>PART TWO</span>
-                </>
-              ) : (
-                feature.english
-              )}
-            </h1>
-            <h2>{feature.title}</h2>
-            <p className="hero-tagline">
-              {feature.tagline}
-              <br />
-              {hero === 0
-                ? "走進厄拉科斯，感受超越想像的銀幕震撼。"
-                : "讓故事在大銀幕，再一次觸動你的心。"}
-            </p>
-            <div className="movie-meta">
-              <span className="rating-star">
-                <Star size={14} fill="currentColor" />
-                {feature.score}
-              </span>
-              <span>{feature.genre}</span>
-              <span>{feature.duration} 分鐘</span>
-              <span className="age">{feature.rating}</span>
-            </div>
-            <div className="hero-actions">
-              <button className="button gold" onClick={() => book(feature)}>
-                <Ticket size={18} />
-                立即訂票
-                <ArrowUpRight size={18} />
-              </button>
-              <button
-                className="button outline"
-                onClick={() => openMovie(feature)}
-              >
-                電影介紹
-                <ArrowRight size={17} />
-              </button>
-            </div>
-          </div>
-          <div className="hero-bottom">
-            <span className="hero-caption">好故事，值得在大銀幕相遇。</span>
-            <div className="hero-pagination">
-              <span className="slide-number">
-                0{hero + 1}
-                <small> / 03</small>
-              </span>
-              {[0, 1, 2].map((i) => (
-                <button
-                  key={i}
-                  className={`slide-line ${hero === i ? "active" : ""}`}
-                  aria-label={`切換精選電影 ${i + 1}`}
-                  aria-pressed={hero === i}
-                  onClick={() => setHero(i)}
-                />
-              ))}
-              <button
-                className="icon-button"
-                aria-label="上一部精選"
-                onClick={() => setHero((hero + 2) % 3)}
-              >
-                <ChevronLeft size={18} />
-              </button>
-              <button
-                className="icon-button"
-                aria-label="下一部精選"
-                onClick={() => setHero((hero + 1) % 3)}
-              >
-                <ChevronRight size={18} />
-              </button>
-            </div>
-          </div>
-        </section>
+        <Hero onBook={book} onDetails={openMovie} />
         <div className="content-wrap">
           <section className="quick-book" id="quick-book" aria-label="快速訂票">
             <div className="quick-heading">
@@ -310,12 +191,10 @@ function App() {
           <section className="movies-section" id="movies">
             <div className="section-heading">
               <div>
-                <div className="eyebrow muted">THE MOVIE COLLECTION</div>
                 <h2>
                   下一場，<span>心動。</span>
                 </h2>
               </div>
-              <p>留一點時間，給一個好故事。</p>
             </div>
             <div className="movie-toolbar">
               <div className="tabs" role="tablist" aria-label="上映狀態">
@@ -325,7 +204,12 @@ function App() {
                   className={tab === "now" ? "active" : ""}
                   onClick={() => setTab("now")}
                 >
-                  現正熱映<span>05</span>
+                  現正熱映
+                  <span>
+                    {String(
+                      movies.filter((m) => m.status === "now").length,
+                    ).padStart(2, "0")}
+                  </span>
                 </button>
                 <button
                   role="tab"
@@ -333,7 +217,12 @@ function App() {
                   className={tab === "soon" ? "active" : ""}
                   onClick={() => setTab("soon")}
                 >
-                  即將上映<span>01</span>
+                  即將上映
+                  <span>
+                    {String(
+                      movies.filter((m) => m.status === "soon").length,
+                    ).padStart(2, "0")}
+                  </span>
                 </button>
               </div>
               <div className="filters">
@@ -360,11 +249,12 @@ function App() {
                   value={genre}
                   onChange={(e) => setGenre(e.target.value)}
                 >
-                  {["全部類型", "科幻", "奇幻", "劇情", "愛情", "動畫"].map(
-                    (g) => (
-                      <option key={g}>{g}</option>
-                    ),
-                  )}
+                  {[
+                    "全部類型",
+                    ...new Set(movies.map((movie) => movie.genre)),
+                  ].map((g) => (
+                    <option key={g}>{g}</option>
+                  ))}
                 </select>
               </div>
             </div>
@@ -387,8 +277,9 @@ function App() {
                     />
                     <span className="poster-format">{movie.format}</span>
                     <span className="poster-rating">
-                      <Star size={12} fill="currentColor" />
-                      {movie.score}
+                      {movie.score && <Star size={12} fill="currentColor" />}
+                      {movie.score ||
+                        (movie.status === "soon" ? "即將上映" : "精選")}
                     </span>
                     <span className="poster-hover">
                       探索故事
@@ -407,7 +298,7 @@ function App() {
                   <div className="card-bottom">
                     <span>
                       {movie.genre}
-                      <i /> {movie.duration} 分鐘
+                      <i /> {runtime(movie)}
                     </span>
                     <button
                       aria-label={`${movie.status === "soon" ? "查看" : "訂購"}${movie.title}`}
@@ -510,10 +401,6 @@ function App() {
           <p>© {new Date().getFullYear()} LUMIERE CINEMA</p>
           <small>課堂專題展示 · 模擬購票，無實際付款與出票</small>
         </div>
-        <button className="text-link" onClick={() => setModal("about")}>
-          關於本專題
-          <ArrowUpRight size={15} />
-        </button>
       </footer>
       {notice && (
         <div className="toast" role="status">
@@ -532,7 +419,7 @@ function App() {
         <Modal
           title={
             modal === "booking"
-              ? "預訂你的電影時光"
+              ? "訂票"
               : modal === "orders"
                 ? "我的票券"
                 : modal === "success"
@@ -557,11 +444,13 @@ function App() {
                 <h2>{activeMovie.title}</h2>
                 <p className="english-title">{activeMovie.english}</p>
                 <div className="movie-meta">
-                  <span className="rating-star">
-                    <Star size={14} fill="currentColor" />
-                    {activeMovie.score}
-                  </span>
-                  <span>{activeMovie.duration} 分鐘</span>
+                  {activeMovie.score && (
+                    <span className="rating-star">
+                      <Star size={14} fill="currentColor" />
+                      {activeMovie.score}
+                    </span>
+                  )}
+                  <span>{runtime(activeMovie)}</span>
                   <span className="age">{activeMovie.rating}</span>
                 </div>
                 <h3>{activeMovie.tagline}</h3>
@@ -787,7 +676,6 @@ function Booking({
   const [seats, setSeats] = useState([]);
   const [students, setStudents] = useState(0);
   const [name, setName] = useState("");
-  const [email, setEmail] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [currentOrders, setCurrentOrders] = useState(orders);
@@ -824,7 +712,7 @@ function Booking({
     }
     const conflict = seats.some((s) => occupiedSeats(latest, key).includes(s));
     const validation = validateBooking(
-      { seats, adults, students, name, email },
+      { seats, adults, students, name },
       occupiedSeats(latest, key),
     );
     if (validation) {
@@ -850,7 +738,6 @@ function Booking({
       students,
       total,
       name: name.trim(),
-      email: email.trim(),
       showKey: key,
       createdAt: new Date().toISOString(),
     };
@@ -974,7 +861,6 @@ function Booking({
             </>
           ) : (
             <form id="checkout" onSubmit={submit} noValidate>
-              <h2 className="checkout-title">再一步，好故事即將開始。</h2>
               <p className="modal-intro">確認票種，留下訂票資訊。</p>
               <div className="ticket-type">
                 <div>
@@ -1022,24 +908,6 @@ function Booking({
                   maxLength={60}
                 />
               </label>
-              <label className="field-label">
-                電子郵件
-                <input
-                  type="email"
-                  autoComplete="email"
-                  required
-                  value={email}
-                  onChange={(e) => setEmail(e.target.value)}
-                  placeholder="your@email.com"
-                  maxLength={150}
-                />
-              </label>
-              <div className="info-box">
-                <Info size={17} />
-                <span>
-                  此為課堂展示，無實際付款或寄信。訂單僅儲存於目前瀏覽器，建議使用測試資料。
-                </span>
-              </div>
             </form>
           )}
           {error && (
@@ -1055,7 +923,7 @@ function Booking({
               <span className="eyebrow muted">YOUR MOVIE</span>
               <h3>{movie.title}</h3>
               <small>
-                {movie.format} · {movie.duration} 分鐘
+                {movie.format} · {runtime(movie)}
               </small>
               <span className="age">{movie.rating}</span>
             </div>
@@ -1117,7 +985,6 @@ function Booking({
               </button>
             </>
           )}
-          <p className="demo-note">展示專用 · 無實際付款</p>
         </aside>
       </div>
     </div>

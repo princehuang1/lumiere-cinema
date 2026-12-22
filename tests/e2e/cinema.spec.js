@@ -9,14 +9,18 @@ test("movie discovery, checkout validation, mixed pricing, persistence and sold 
   await expect(
     page
       .locator(".hero")
-      .getByRole("heading", { name: "沙丘：第二部", exact: true }),
+      .getByRole("heading", { name: "鏈鋸人 劇場版：蕾潔篇", exact: true }),
   ).toBeVisible();
-  await page.getByRole("textbox", { name: "搜尋電影" }).fill("星際");
+  await page.getByRole("textbox", { name: "搜尋電影" }).fill("蜘蛛人");
   await expect(page.locator(".movie-card")).toHaveCount(1);
   await page.getByRole("button", { name: "清除搜尋" }).click();
   await page.getByRole("tab", { name: /即將上映/ }).click();
-  await expect(page.locator(".movie-card")).toHaveCount(1);
-  await expect(page.locator(".movie-card h3")).toHaveText("神隱少女");
+  await expect(page.locator(".movie-card")).toHaveCount(3);
+  await expect(page.locator(".movie-card h3")).toHaveText([
+    "沙丘：第三部",
+    "復仇者聯盟：毀滅日",
+    "玩具總動員 5",
+  ]);
   await page.getByRole("tab", { name: /現正熱映/ }).click();
   await page.locator(".hero-actions .gold").click();
   await expect(page.getByRole("dialog")).toBeVisible();
@@ -32,14 +36,7 @@ test("movie discovery, checkout validation, mixed pricing, persistence and sold 
   await page.getByRole("button", { name: "確認模擬訂票" }).click();
   await expect(page.getByRole("alert")).toHaveText("請填寫訂票人姓名。");
   await page.getByRole("textbox", { name: "訂票人姓名" }).fill("測試同學");
-  await page.getByRole("textbox", { name: "電子郵件" }).fill("invalid");
-  await page.getByRole("button", { name: "確認模擬訂票" }).click();
-  await expect(page.getByRole("alert")).toHaveText(
-    "請輸入有效的電子郵件地址。",
-  );
-  await page
-    .getByRole("textbox", { name: "電子郵件" })
-    .fill("demo@example.com");
+  await expect(page.getByRole("textbox", { name: "電子郵件" })).toHaveCount(0);
   await page.getByRole("button", { name: "確認模擬訂票" }).click();
   await expect(
     page.getByRole("heading", { name: "你的電影時光，已經留好。" }),
@@ -77,7 +74,7 @@ test("desktop and mobile layouts load assets without horizontal overflow", async
   await page.setViewportSize({ width: 1440, height: 1000 });
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
-  await expect(page.locator(".movie-card")).toHaveCount(5);
+  await expect(page.locator(".movie-card")).toHaveCount(10);
   for (const img of await page.locator(".movie-card img").all()) {
     await img.scrollIntoViewIfNeeded();
     await expect(img).toHaveJSProperty("complete", true);
@@ -113,5 +110,9 @@ test("desktop and mobile layouts load assets without horizontal overflow", async
     .getByRole("navigation")
     .getByRole("button", { name: "即將上映" })
     .click();
-  await expect(page.locator(".movie-card h3")).toHaveText("神隱少女");
+  await expect(page.locator(".movie-card h3")).toHaveText([
+    "沙丘：第三部",
+    "復仇者聯盟：毀滅日",
+    "玩具總動員 5",
+  ]);
 });

@@ -218,7 +218,6 @@ option {
   background-image: url("/images/dune-backdrop.jpg");
   background-size: cover;
   background-position: center 40%;
-  animation: reveal 0.8s ease;
 }
 .hero-1 .hero-art,
 .hero-2 .hero-art {
