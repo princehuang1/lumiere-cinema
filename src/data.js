@@ -248,7 +248,6 @@ export const trailers = {
 };
 export const venues = ["台北・光影旗艦館", "台中・綠園道館", "高雄・港灣館"];
 export const times = ["11:20", "14:30", "17:40", "20:50"];
-export const price = { adult: 350, student: 300 };
 export const asset = (name) => `${import.meta.env.BASE_URL}images/${name}`;
 export const runtime = (movie) =>
   movie.duration ? `${movie.duration} 分鐘` : "片長待定";

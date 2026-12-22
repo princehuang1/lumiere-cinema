@@ -11,8 +11,6 @@ import {
   Clock3,
   Star,
   Check,
-  Minus,
-  Plus,
   Menu,
   Film,
   CalendarDays,
@@ -481,13 +479,9 @@ function App() {
             <>
               <div className="success-heading">
                 <CheckCircle2 size={42} />
-                <h2>你的電影時光，已經留好。</h2>
-                <p>訂單已儲存於此瀏覽器，可至「我的票券」查看。</p>
+                <h2>訂票成功</h2>
               </div>
               <TicketCard order={confirmed} />
-              <p className="demo-note">
-                模擬訂票完成，未進行扣款、寄送郵件或發出有效入場券。
-              </p>
               <button
                 className="button gold full-width"
                 onClick={() => setModal("orders")}
@@ -499,11 +493,6 @@ function App() {
           )}
           {modal === "orders" && (
             <>
-              <p className="modal-intro">
-                你的下一場好故事，都在這裡。
-                <br />
-                <small>票券僅保存於目前瀏覽器，清除網站資料後將移除。</small>
-              </p>
               {orders.length ? (
                 <div className="ticket-list">
                   {[...orders].reverse().map((order) => (
@@ -656,19 +645,16 @@ function Booking({
 }) {
   const [step, setStep] = useState(0);
   const [seats, setSeats] = useState([]);
-  const [students, setStudents] = useState(0);
-  const [name, setName] = useState("");
   const [error, setError] = useState("");
   const [saving, setSaving] = useState(false);
   const [currentOrders, setCurrentOrders] = useState(orders);
   const saveLock = useRef(false);
   const key = showKey(movie.id, venue, date, time);
   const occupied = occupiedSeats(currentOrders, key);
-  const adults = seats.length - students;
-  const total = ticketTotal(adults, students);
+  const quantity = seats.length;
+  const total = ticketTotal(quantity);
   useEffect(() => {
     setSeats([]);
-    setStudents(0);
     setError("");
   }, [key]);
   useEffect(() => {
@@ -678,7 +664,6 @@ function Booking({
     setError("");
     if (seats.includes(seat)) {
       setSeats(seats.filter((s) => s !== seat));
-      setStudents((n) => Math.min(n, seats.length - 1));
     } else if (seats.length < 6) setSeats([...seats, seat]);
     else setError("每筆訂單最多可選 6 個座位。");
   }
@@ -693,16 +678,12 @@ function Booking({
       return;
     }
     const conflict = seats.some((s) => occupiedSeats(latest, key).includes(s));
-    const validation = validateBooking(
-      { seats, adults, students, name },
-      occupiedSeats(latest, key),
-    );
+    const validation = validateBooking({ seats }, occupiedSeats(latest, key));
     if (validation) {
       setError(validation);
       if (conflict) {
         setCurrentOrders(latest);
         setSeats(seats.filter((s) => !occupiedSeats(latest, key).includes(s)));
-        setStudents(0);
         setStep(0);
       }
       return;
@@ -716,10 +697,9 @@ function Booking({
       date,
       time,
       seats: [...seats].sort(),
-      adults,
-      students,
+      quantity,
+      ticketType: "adult",
       total,
-      name: name.trim(),
       showKey: key,
       createdAt: new Date().toISOString(),
     };
@@ -842,54 +822,23 @@ function Booking({
               </div>
             </>
           ) : (
-            <form id="checkout" onSubmit={submit} noValidate>
-              <p className="modal-intro">確認票種，留下訂票資訊。</p>
+            <form id="checkout" onSubmit={submit}>
+              <p className="modal-intro">確認場次、座位與票券金額。</p>
               <div className="ticket-type">
                 <div>
                   <strong>全票</strong>
                   <small>NT$ 350 / 張</small>
                 </div>
-                <span>{adults} 張</span>
+                <span>{quantity} 張</span>
               </div>
-              <div className="ticket-type">
-                <div>
-                  <strong>學生票</strong>
-                  <small>NT$ 300 / 張 · 示範優惠票種</small>
-                </div>
-                <div className="counter">
-                  <button
-                    type="button"
-                    aria-label="減少學生票"
-                    disabled={!students}
-                    onClick={() => setStudents(students - 1)}
-                  >
-                    <Minus size={15} />
-                  </button>
-                  <span>{students}</span>
-                  <button
-                    type="button"
-                    aria-label="增加學生票"
-                    disabled={students >= seats.length}
-                    onClick={() => setStudents(students + 1)}
-                  >
-                    <Plus size={15} />
-                  </button>
+              <div className="checkout-seat-summary">
+                <span>已選座位</span>
+                <div className="ticket-seats">
+                  {[...seats].sort().map((seat) => (
+                    <span key={seat}>{seat}</span>
+                  ))}
                 </div>
               </div>
-              <p className="help-text">
-                每增加一張學生票，會自動替換一張全票。
-              </p>
-              <label className="field-label">
-                訂票人姓名
-                <input
-                  autoComplete="name"
-                  required
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  placeholder="請輸入姓名"
-                  maxLength={60}
-                />
-              </label>
             </form>
           )}
           {error && (
@@ -922,9 +871,7 @@ function Booking({
               {seats.length ? [...seats].sort().join("、") : "尚未選擇"}
             </dd>
             <dt>票券</dt>
-            <dd>
-              {adults} 張全票{students > 0 && ` + ${students} 張學生票`}
-            </dd>
+            <dd>{quantity} 張全票</dd>
           </dl>
           <div className="summary-total">
             <span>
@@ -952,7 +899,7 @@ function Booking({
                 form="checkout"
                 disabled={saving}
               >
-                {saving ? "儲存中…" : "確認模擬訂票"}
+                {saving ? "儲存中…" : "確認訂票"}
                 <Check size={16} />
               </button>
               <button
@@ -974,36 +921,38 @@ function Booking({
 }
 
 function TicketCard({ order }) {
-  const movie = movies.find((m) => m.id === order.movieId);
+  const movie = movies.find((movie) => movie.id === order.movieId);
   if (!movie) return null;
+  const quantity = order.quantity ?? order.seats.length;
   return (
-    <article className="ticket-card">
+    <article className="ticket-card" aria-label={movie.title + "電影票"}>
       <div className="ticket-top">
         <span>
-          <span className="live-dot" />
-          模擬訂票完成
+          <Ticket size={15} />
+          LUMIÈRE CINEMA
         </span>
-        <small>{order.id}</small>
       </div>
       <div className="ticket-body">
         <img src={asset(movie.poster)} alt="" />
         <div>
           <h3>{movie.title}</h3>
+          <p className="ticket-english">{movie.english}</p>
           <p>{order.venue}</p>
           <strong>
             {order.date} · {order.time}
           </strong>
-          <p>座位 {order.seats.join("、")}</p>
-          <small>
-            {order.adults} 張全票
-            {order.students ? ` + ${order.students} 張學生票` : ""} ·{" "}
-            {money(order.total)}
-          </small>
+          <div className="ticket-seats">
+            {order.seats.map((seat) => (
+              <span key={seat}>{seat}</span>
+            ))}
+          </div>
         </div>
       </div>
       <div className="ticket-bottom">
-        <span>{order.name}</span>
-        <span>DEMO TICKET · 非有效入場券</span>
+        <span>
+          {order.ticketType === "adult" ? "全票" : "票券"} · {quantity} 張
+        </span>
+        <strong>{money(order.total)}</strong>
       </div>
     </article>
   );

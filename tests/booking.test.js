@@ -9,19 +9,20 @@ import {
   upcomingDates,
 } from "../src/booking.js";
 
-test("mixed ticket prices and empty order", () => {
-  assert.equal(ticketTotal(2, 1), 1000);
-  assert.equal(ticketTotal(0, 0), 0);
+test("all seats use the full ticket price", () => {
+  assert.equal(ticketTotal(2), 700);
+  assert.equal(ticketTotal(6), 2100);
+  assert.equal(ticketTotal(0), 0);
 });
-test("checkout only requires seats, matching ticket counts and a name", () => {
+test("checkout requires available seats without personal information", () => {
   const valid = {
     seats: ["C3"],
-    adults: 1,
-    students: 0,
-    name: "測試同學",
   };
   assert.equal(validateBooking(valid), "");
-  for (const invalid of [{ seats: [] }, { adults: 0 }, { name: "  " }]) {
+  for (const invalid of [
+    { seats: [] },
+    { seats: ["A1", "A2", "A3", "A4", "A5", "A6", "A7"] },
+  ]) {
     assert.notEqual(validateBooking({ ...valid, ...invalid }), "");
   }
   assert.match(validateBooking(valid, ["C3"]), /已售出/);

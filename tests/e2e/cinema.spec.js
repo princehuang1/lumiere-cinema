@@ -1,6 +1,6 @@
 import { test, expect } from "@playwright/test";
 
-test("movie discovery, checkout validation, mixed pricing, persistence and sold seats", async ({
+test("movie discovery, full-price checkout without personal data, persistence and sold seats", async ({
   page,
 }) => {
   const errors = [];
@@ -31,22 +31,44 @@ test("movie discovery, checkout validation, mixed pricing, persistence and sold 
   await seats.nth(1).click();
   await expect(page.locator(".summary-total strong")).toHaveText("NT$ 700");
   await page.getByRole("button", { name: /下一步/ }).click();
-  await page.getByRole("button", { name: "增加學生票" }).click();
-  await expect(page.locator(".summary-total strong")).toHaveText("NT$ 650");
-  await page.getByRole("button", { name: "確認模擬訂票" }).click();
-  await expect(page.getByRole("alert")).toHaveText("請填寫訂票人姓名。");
-  await page.getByRole("textbox", { name: "訂票人姓名" }).fill("測試同學");
-  await expect(page.getByRole("textbox", { name: "電子郵件" })).toHaveCount(0);
-  await page.getByRole("button", { name: "確認模擬訂票" }).click();
+  await expect(page.getByRole("dialog").getByRole("textbox")).toHaveCount(0);
   await expect(
-    page.getByRole("heading", { name: "你的電影時光，已經留好。" }),
+    page.getByRole("dialog").getByText("學生票", { exact: true }),
+  ).toHaveCount(0);
+  await expect(page.locator(".summary-total strong")).toHaveText("NT$ 700");
+  await page.getByRole("button", { name: "確認訂票", exact: true }).click();
+  await expect(
+    page.getByRole("heading", { name: "訂票成功", exact: true }),
   ).toBeVisible();
-  await expect(page.locator(".ticket-card")).toContainText("NT$ 650");
+  await expect(page.locator(".ticket-card")).toContainText("NT$ 700");
+  await expect(page.locator(".ticket-card")).not.toContainText(/DEMO|模擬|LM-/);
+  const saved = await page.evaluate(
+    () => JSON.parse(localStorage.getItem("lumiere-orders-v1"))[0],
+  );
+  expect(saved.quantity).toBe(2);
+  expect(saved.ticketType).toBe("adult");
+  expect(saved).not.toHaveProperty("name");
+  expect(saved).not.toHaveProperty("email");
+  expect(saved).not.toHaveProperty("students");
   await page.getByRole("button", { name: "關閉視窗" }).click();
   await page.reload();
   await page.getByRole("button", { name: /我的票券/ }).click();
   await expect(page.locator(".ticket-card")).toHaveCount(1);
-  await expect(page.locator(".ticket-card")).toContainText("測試同學");
+  await expect(page.locator(".ticket-card")).toContainText("全票 · 2 張");
+  await expect(page.getByRole("dialog").locator(".modal-intro")).toHaveCount(0);
+  await page
+    .getByRole("dialog")
+    .screenshot({ path: "test-results/tickets-desktop.png" });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page
+    .getByRole("dialog")
+    .screenshot({ path: "test-results/tickets-mobile.png" });
+  expect(
+    await page
+      .getByRole("dialog")
+      .evaluate((el) => el.scrollWidth <= el.clientWidth),
+  ).toBe(true);
+  await page.setViewportSize({ width: 1280, height: 720 });
   await page.getByRole("button", { name: "關閉視窗" }).click();
   await page.locator(".hero-actions .gold").click();
   await expect(

@@ -20,19 +20,14 @@ export function occupiedSeats(orders, key) {
     ]),
   ];
 }
-export function ticketTotal(adults, students) {
-  return adults * 350 + students * 300;
+export function ticketTotal(quantity) {
+  return quantity * 350;
 }
-export function validateBooking(
-  { seats, adults, students, name },
-  occupied = [],
-) {
+export function validateBooking({ seats }, occupied = []) {
   if (!seats.length) return "請先選擇座位。";
+  if (seats.length > 6) return "每筆訂單最多可選 6 個座位。";
   if (seats.some((s) => occupied.includes(s)))
     return "部分座位已售出，請重新選位。";
-  if (adults + students !== seats.length)
-    return "票券張數必須與所選座位數量相同。";
-  if (!name.trim()) return "請填寫訂票人姓名。";
   return "";
 }
 export function readOrders() {
