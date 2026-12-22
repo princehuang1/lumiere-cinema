@@ -3,7 +3,7 @@
 電影海報與官方視覺之權利歸原權利人所有，本專題用於課堂網站展示。
 
 - 鏈鋸人蕾潔篇：使用者提供的雨中持花橫幅（`reze-hero.png`）與繁體中文版蕾潔海報（`reze.png`），分別用於首頁輪播及電影卡片。原始影像及電影權利歸相關權利人所有。
-- 復仇者聯盟：毀滅日：[Disney 官方電影頁](https://movies.disney.com/avengers-doomsday)，使用官方海報與毀滅博士視覺。
+- 復仇者聯盟：毀滅日：海報縮圖使用使用者提供的綠色群像版（`doomsday.png`）；橫幅使用 [WallpaperFeed 的毀滅博士綠色窗景原圖](https://wallpaperfeed.com/wallpaper/16811-doctor-doom-in-a-hooded-cloak-before-green-stained-glass)（`doomsday-hero.webp`，7680×4320）。
 - 玩具總動員 5：[Disney 官方電影頁](https://movies.disney.com/toy-story-5)。
 - 蜘蛛人：穿越新宇宙：[使用者指定的 Medium 文章](https://medium.com/紅鶴老爸陣線/蜘蛛人-穿越新宇宙-7bb769b9b079)，採用文章內的電影海報。
 - 銀翼殺手 2049：[2017 年電影資料及海報](https://en.wikipedia.org/wiki/Blade_Runner_2049)。

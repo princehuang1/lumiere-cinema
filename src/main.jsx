@@ -99,9 +99,6 @@ function App() {
     <>
       <header className="header">
         <a className="brand" href="#" aria-label="Lumiere Cinema 首頁">
-          <span className="brand-icon">
-            l<span>✦</span>
-          </span>
           <span>
             LUMIÈRE<small>C I N E M A</small>
           </span>
@@ -372,30 +369,16 @@ function App() {
               </button>
             </div>
           </section>
-          <section className="closing">
-            <span className="closing-mark">✦</span>
-            <p>
-              生活需要一點光，<span>還有一場電影。</span>
-            </p>
-            <button className="button outline" onClick={() => jump("now")}>
-              尋找下一部電影
-              <ArrowRight size={17} />
-            </button>
-          </section>
         </div>
       </main>
       <footer>
         <a className="brand footer-brand" href="#">
-          <span className="brand-icon">
-            l<span>✦</span>
-          </span>
           <span>
             LUMIÈRE<small>C I N E M A</small>
           </span>
         </a>
         <div>
           <p>© {new Date().getFullYear()} LUMIERE CINEMA</p>
-          <small>課堂專題展示 · 模擬購票，無實際付款與出票</small>
         </div>
       </footer>
       {notice && (

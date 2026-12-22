@@ -779,6 +779,7 @@ option {
 }
 .experience {
   margin-top: 65px;
+  margin-bottom: 60px;
   padding-top: 52px;
   border-top: 1px solid var(--line);
   display: grid;

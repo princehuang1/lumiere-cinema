@@ -216,8 +216,8 @@ export const movies = [
     description:
       "來自不同世界的英雄即將迎向前所未有的威脅。在宇宙命運交會之際，復仇者必須再次集結，面對毀滅博士帶來的挑戰。",
     status: "soon",
-    poster: "doomsday.jpg",
-    backdrop: "doomsday-hero.jpg",
+    poster: "doomsday.png",
+    backdrop: "doomsday-hero.webp",
   },
   {
     id: "toy-story-five",
