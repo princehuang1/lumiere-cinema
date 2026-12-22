@@ -329,10 +329,6 @@ function App() {
                 </button>
               </div>
             )}
-            <div className="collection-note">
-              <span className="live-dot" /> 精選經典・期間限定重映
-              <span>每一次重看，都有新的感受。</span>
-            </div>
           </section>
           <section id="experience" className="experience">
             <div className="experience-photo">
