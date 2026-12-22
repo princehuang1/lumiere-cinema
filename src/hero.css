@@ -49,7 +49,8 @@
   margin-top: 15px;
 }
 .hero-doomsday .hero-art {
-  background-position: center 35%;
+  /* Keep the hood and mask in view when wide screens crop the image vertically. */
+  background-position: center top;
 }
 .hero-doomsday .feature-title {
   font-size: 65px;
@@ -178,12 +179,15 @@
     font-size: 40px;
     letter-spacing: 3px;
   }
+  .hero-doomsday .hero-inner {
+    padding-top: 220px;
+  }
   .hero-doomsday .feature-title > span {
     font-size: 26px;
     letter-spacing: 5px;
   }
   .hero-doomsday .hero-art {
-    background-position: 64% 25%;
+    background-position: 64% top;
   }
   .hero-slide .hero-actions {
     margin-top: 25px;
